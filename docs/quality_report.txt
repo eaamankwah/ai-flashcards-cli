@@ -1,0 +1,103 @@
+Quality verification - run 2026-10-16 with Python 3.10.14
+
+$ python -m pytest tests/ -v
+tests/test_flashcard_loader.py::test_load_valid_flashcards_array PASSED
+tests/test_flashcard_loader.py::test_load_valid_flashcards_object PASSED
+tests/test_flashcard_loader.py::test_load_strips_whitespace PASSED
+tests/test_flashcard_loader.py::test_load_invalid_json[{] PASSED
+tests/test_flashcard_loader.py::test_load_invalid_json[] PASSED
+tests/test_flashcard_loader.py::test_load_invalid_json[[{'front': 'A'}]] PASSED
+tests/test_flashcard_loader.py::test_load_invalid_json[nope] PASSED
+tests/test_flashcard_loader.py::test_load_invalid_structure[[]] PASSED
+tests/test_flashcard_loader.py::test_load_invalid_structure[{}] PASSED
+tests/test_flashcard_loader.py::test_load_invalid_structure[{"cards": "x"}] PASSED
+tests/test_flashcard_loader.py::test_load_invalid_structure[[4]] PASSED
+tests/test_flashcard_loader.py::test_load_invalid_structure[[{"front": " ", "back": "B"}]] PASSED
+tests/test_flashcard_loader.py::test_load_invalid_structure[[{"front": "A", "back": 5}]] PASSED
+tests/test_flashcard_loader.py::test_load_missing_required_field PASSED
+tests/test_flashcard_loader.py::test_missing_file PASSED
+tests/test_flashcard_loader.py::test_load_rejects_duplicate_front PASSED
+tests/test_flashcard_loader.py::test_bundled_decks_are_valid PASSED
+tests/test_history.py::test_missing_history_file_means_no_history PASSED
+tests/test_history.py::test_save_and_load_round_trip PASSED
+tests/test_history.py::test_invalid_history_is_rejected[{] PASSED
+tests/test_history.py::test_invalid_history_is_rejected[{"a": 1}] PASSED
+tests/test_history.py::test_invalid_history_is_rejected[[1, 2]] PASSED
+tests/test_history.py::test_update_missed_merges_sessions PASSED
+tests/test_integration.py::test_full_session PASSED
+tests/test_integration.py::test_adaptive_session_repeats_wrong_card PASSED
+tests/test_integration.py::test_history_makes_next_adaptive_session_start_with_missed_card PASSED
+tests/test_integration.py::test_export PASSED
+tests/test_integration.py::test_export_to_unwritable_path_is_friendly PASSED
+tests/test_integration.py::test_bad_deck_prints_friendly_error[{] PASSED
+tests/test_integration.py::test_bad_deck_prints_friendly_error[[{"front": "A"}]] PASSED
+tests/test_integration.py::test_bad_deck_prints_friendly_error[[]] PASSED
+tests/test_integration.py::test_missing_deck_prints_friendly_error PASSED
+tests/test_integration.py::test_corrupt_history_prints_friendly_error PASSED
+tests/test_integration.py::test_ctrl_c_exits_gracefully_with_partial_stats PASSED
+tests/test_integration.py::test_default_deck_works_from_any_directory PASSED
+tests/test_integration.py::test_invalid_mode_flag_is_rejected_by_argparse PASSED
+tests/test_integration.py::test_help_lists_all_flags PASSED
+tests/test_quiz_modes.py::test_quiz_mode_factory[sequential-SequentialMode] PASSED
+tests/test_quiz_modes.py::test_quiz_mode_factory[random-RandomMode] PASSED
+tests/test_quiz_modes.py::test_quiz_mode_factory[adaptive-AdaptiveMode] PASSED
+tests/test_quiz_modes.py::test_quiz_mode_factory[ Adaptive -AdaptiveMode] PASSED
+tests/test_quiz_modes.py::test_factory_rejects_unknown_mode PASSED
+tests/test_quiz_modes.py::test_factory_rejects_non_string_name PASSED
+tests/test_quiz_modes.py::test_quiz_mode_is_abstract PASSED
+tests/test_quiz_modes.py::test_sequential_order PASSED
+tests/test_quiz_modes.py::test_random_keeps_all_cards_and_does_not_mutate_deck PASSED
+tests/test_quiz_modes.py::test_adaptive_asks_previously_missed_first PASSED
+tests/test_quiz_modes.py::test_adaptive_mode_behavior PASSED
+tests/test_quiz_modes.py::test_adaptive_retries_are_bounded PASSED
+tests/test_quiz_modes.py::test_adaptive_without_mistakes_asks_each_card_once PASSED
+tests/test_quiz_modes.py::test_adaptive_uses_history_passed_to_run_quiz PASSED
+tests/test_quiz_modes.py::test_adaptive_negative_settings_are_clamped PASSED
+tests/test_quiz_modes.py::test_engine_accepts_any_strategy PASSED
+tests/test_quiz_modes.py::test_case_insensitive_and_whitespace_tolerant PASSED
+tests/test_quiz_modes.py::test_is_correct PASSED
+tests/test_quiz_modes.py::test_exit_ends_session_and_keeps_stats PASSED
+tests/test_quiz_modes.py::test_exit_first_gives_zero_accuracy PASSED
+tests/test_quiz_modes.py::test_interrupt_returns_partial_stats[KeyboardInterrupt] PASSED
+tests/test_quiz_modes.py::test_interrupt_returns_partial_stats[EOFError] PASSED
+tests/test_quiz_modes.py::test_feedback_receives_expected_answer_and_result PASSED
+tests/test_quiz_modes.py::test_session_stats_properties PASSED
+tests/test_ui.py::test_feedback_is_green_when_correct PASSED
+tests/test_ui.py::test_feedback_is_red_and_reveals_answer PASSED
+tests/test_ui.py::test_ask_question_shows_front PASSED
+tests/test_ui.py::test_format_table_aligns_columns PASSED
+tests/test_ui.py::test_format_table_rejects_empty_rows PASSED
+tests/test_ui.py::test_format_table_rejects_jagged_rows PASSED
+tests/test_ui.py::test_summary_table PASSED
+tests/test_ui.py::test_detailed_stats_flag PASSED
+tests/test_ui.py::test_summary_without_misses PASSED
+============================== 70 passed in 0.21s ==============================
+
+$ python -m pytest --cov=. --cov-report=html --cov-report=term-missing -q
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+main.py                    46      1      8      1    96%   158
+quiz_engine.py             98      0      8      0   100%
+ui.py                      34      0     12      0   100%
+utils/__init__.py           0      0      0      0   100%
+utils/file_handler.py      28      0     10      0   100%
+utils/history.py           24      0      6      0   100%
+-------------------------------------------------------------------
+TOTAL                     230      1     44      1    99%
+
+main.py:158 is the `if __name__ == "__main__":` guard, which is never
+executed under pytest since the module is imported, not run as a script.
+
+$ python -m black --check .
+All done! ✨ 🍰 ✨
+12 files would be left unchanged.
+
+$ python -m isort --check .
+Skipped 1 files
+isort: OK
+
+$ python -m flake8 .
+flake8: 0 errors
+
+$ python -m mypy .
+Success: no issues found in 12 source files
